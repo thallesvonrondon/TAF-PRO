@@ -1,0 +1,15 @@
+TAF PRO • PCPR
+
+Conteúdo:
+- index.html: aplicativo web responsivo
+- manifest.webmanifest e sw.js: suporte básico a instalação/offline (PWA)
+
+Como testar:
+1. Extraia o ZIP.
+2. Abra index.html no navegador para testar as funções (registros ficam no armazenamento local desse navegador).
+3. Para instalar como aplicativo na tela inicial, publique os arquivos em um endereço HTTPS (por exemplo, GitHub Pages) e abra esse endereço no celular. No navegador, use "Adicionar à tela inicial" / "Instalar app".
+
+Importante:
+- Os índices pré-configurados correspondem à tabela masculina da faixa de 30 a 39 anos do Anexo IV do edital PCPR 2026: barra 4; abdominal remador 30/min; shuttle run <=12s; corda 3,80m/min; Cooper 2.300m/12min.
+- O plano de 12 semanas é uma estrutura inicial, não uma prescrição individual ou substituto de avaliação profissional.
+- Dados salvos localmente no navegador; limpar os dados do navegador pode apagá-los.

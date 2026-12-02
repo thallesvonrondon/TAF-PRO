@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Preparação física para o TAF PCPR">
+<link rel="manifest" href="manifest.webmanifest">
+<title>TAF PRO • PCPR</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--text:#edf3fb;--muted:#9aabc1;--line:#26364d;--accent:#55d6a2;--blue:#73a9ff;--warn:#ffc66d;--red:#ff7e83}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c 0,#0b1220 300px);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}
+header{padding:22px 18px 12px;max-width:760px;margin:auto}h1{font-size:24px;margin:0;font-weight:850;letter-spacing:-.5px}header p{color:var(--muted);margin:5px 0 0;font-size:13px}
+main{max-width:760px;margin:auto;padding:10px 14px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#101a2aee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{background:none;color:var(--muted);border:0;flex:1;max-width:150px;padding:7px 2px;font-size:11px}.tabs button b{display:block;font-size:19px;margin-bottom:2px}.tabs button.active{color:var(--accent)}
+.card{background:linear-gradient(145deg,var(--panel),#101a29);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 8px 24px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.big{font-size:30px;font-weight:850;letter-spacing:-1px}.green{color:var(--accent)}.blue{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);padding:12px;border-radius:13px}.metric label{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:22px;display:block;margin-top:3px}
+h2{font-size:17px;margin:20px 2px 8px}h3{font-size:14px;margin:0 0 7px}.pill{border-radius:99px;background:#20334a;padding:5px 9px;font-size:11px;color:var(--blue)}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:#092017;font-weight:750;font-size:13px;cursor:pointer}.btn.secondary,button.secondary{background:#26364d;color:var(--text)}button.danger{background:#4b2731;color:#ffdce0}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#0d1726;color:var(--text);font:inherit;margin:5px 0 10px}
+label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.progress{height:8px;background:#26364d;border-radius:9px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.exercise{padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
+.list{padding-left:18px;color:#d9e4f2;line-height:1.65}.notice{border-left:3px solid var(--warn);padding:9px 11px;background:#332b1d55;border-radius:7px;color:#f5d9a8;font-size:12px}
+.hidden{display:none!important}.week{display:flex;gap:6px;overflow:auto;padding:5px 0}.week button{white-space:nowrap;flex:none}.week button.selected{background:var(--accent);color:#092017}
+.timer{font-size:44px;font-weight:850;text-align:center;font-variant-numeric:tabular-nums;padding:14px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:15px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="row"><div><h1>TAF <span class="green">PRO</span></h1><p>Preparação PCPR • treino, evolução e simulados</p></div><span class="pill">12 SEMANAS</span></div></header>
+<main>
+<section id="home">
+ <div class="card"><div class="row"><div><div class="small">SEU OBJETIVO</div><h2 style="margin:4px 0">Chegar ao TAF com margem</h2><div class="small">Meta: superar os índices mínimos com segurança.</div></div><div style="font-size:34px">🏁</div></div></div>
+ <div class="grid">
+  <div class="metric"><label>BARRA FIXA</label><strong id="home-bar">5</strong><span class="small">meta 8–10 reps</span></div>
+  <div class="metric"><label>COOPER • 12 MIN</label><strong id="home-cooper">2.400 m</strong><span class="small">mínimo 2.300 m</span></div>
+  <div class="metric"><label>ABDOMINAL REMADOR</label><strong id="home-abs">30</strong><span class="small">mínimo 30/min</span></div>
+  <div class="metric"><label>SHUTTLE RUN</label><strong id="home-shuttle">—</strong><span class="small">meta ≤ 11,5 s</span></div>
+ </div>
+ <h2>Próximo treino sugerido</h2><div class="card" id="nextworkout"></div>
+ <h2>Índices PCPR • masculino, 30–39 anos</h2>
+ <div class="card">
+  <div class="exercise row"><span>Barra fixa</span><b>4 repetições</b></div>
+  <div class="exercise row"><span>Abdominal remador</span><b>30 em 1 min</b></div>
+  <div class="exercise row"><span>Shuttle Run (4 × 9,14 m)</span><b>≤ 12 s</b></div>
+  <div class="exercise row"><span>Escalada em corda</span><b>3,80 m em 1 min</b></div>
+  <div class="exercise row"><span>Cooper (12 min)</span><b>2.300 m</b></div>
+  <p class="small">Referência do Anexo IV do edital PCPR 2026. Atingir todos os índices é necessário; confirme sempre o edital e convocação vigentes.</p>
+ </div>
+ <div class="notice">Treine com progressão e recuperação. Interrompa diante de dor no peito, tontura, falta de ar fora do esperado ou dor aguda. Em caso de dúvida, procure orientação profissional.</div>
+</section>
+
+<section id="training" class="hidden">
+ <h2>Plano de 12 semanas</h2><p class="small">Estrutura inicial: 4–5 sessões semanais, alternando força, corrida e técnica. Ajuste a carga conforme recuperação.</p>
+ <div class="week" id="weeks"></div><div class="card" id="weekdetail"></div>
+ <h2>Registrar treino</h2><div class="card">
+  <label>Modalidade</label><select id="kind"><option>Corrida contínua</option><option>Corrida importada do Strava (manual provisório)</option><option>Tiros / intervalado</option><option>Cooper</option><option>Shuttle Run</option><option>Barra fixa</option><option>Abdominal remador</option><option>Escalada em corda</option><option>Força / mobilidade</option></select>
+  <div class="formgrid"><div><label>Resultado / distância (m, reps ou s)</label><input id="result" type="number" step="0.01" placeholder="Ex.: 2400"></div><div><label>Tempo (min ou s, se aplicável)</label><input id="duration" type="number" step="0.1" placeholder="Ex.: 12"></div></div>
+  <label>Observações</label><textarea id="notes" rows="2" placeholder="Sensação, ritmo, descanso..."></textarea>
+  <button onclick="saveWorkout()">Salvar treino</button>
+ </div>
+ 
+ <h2>Importar corrida de outro aplicativo</h2>
+ <div class="card">
+  <p class="small">Selecione um arquivo GPX ou TCX exportado pelo seu relógio ou aplicativo de corrida. A atividade será adicionada ao histórico.</p>
+  <label>Arquivo da atividade</label>
+  <input id="activityFile" type="file" accept=".gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml">
+  <button class="secondary" onclick="importActivityFile()">Importar atividade</button>
+  <p class="small" id="importMessage">Formatos aceitos nesta versão: GPX e TCX. FIT poderá ser acrescentado em uma próxima atualização.</p>
+ </div>
+
+ <h2>Histórico recente</h2><div class="card" id="history"></div>
+</section>
+
+<section id="progress" class="hidden">
+ <h2>Seu progresso</h2><p class="small">Atualize seus melhores resultados para acompanhar a evolução.</p>
+ <div class="card">
+  <div class="formgrid">
+   <div><label>Barra fixa (reps)</label><input id="pbar" type="number" value="5"></div>
+   <div><label>Cooper (metros)</label><input id="pcooper" type="number" value="2400"></div>
+   <div><label>Abdominal remador (1 min)</label><input id="pabs" type="number" value="30"></div>
+   <div><label>Shuttle Run (segundos)</label><input id="pshuttle" type="number" step=".01" placeholder="Cronometrar"></div>
+   <div><label>Corda (metros em 1 min)</label><input id="prope" type="number" step=".01" placeholder="Ex.: 3.8"></div>
+  </div><button onclick="saveProgress()">Atualizar resultados</button>
+ </div>
+ <div class="card" id="status"></div>
+ <div class="notice">O status é uma referência de acompanhamento, não uma avaliação oficial. Registre resultados feitos com técnica válida e condições semelhantes às do teste.</div>
+</section>
+
+<section id="tools" class="hidden">
+ <h2>Ferramentas de treino</h2>
+ <div class="card"><h3>⏱ Cronômetro de 12 minutos • Cooper</h3><div class="timer" id="timer">12:00</div><div class="row"><button onclick="startTimer()">Iniciar</button><button class="secondary" onclick="pauseTimer()">Pausar</button><button class="secondary" onclick="resetTimer()">Zerar</button></div><p class="small">O cronômetro avisa ao completar 10 e 12 minutos. Para simulado oficial, siga as instruções da banca.</p></div>
+ <div class="card"><h3>⚡ Ritmo para o Cooper</h3><label>Distância alvo (metros)</label><input id="target" type="number" value="2300"><div class="grid"><div class="metric"><label>Ritmo médio</label><strong id="pace">5:13</strong><span class="small">min/km</span></div><div class="metric"><label>Velocidade média</label><strong id="speed">11,5</strong><span class="small">km/h</span></div></div><button class="secondary" onclick="calcPace()">Calcular</button></div>
+ <div class="card"><h3>📋 Checklist pré-simulado</h3><div id="checks"></div></div>
+</section>
+
+ <div class="card" id="strava-card"><div class="row"><h3>🟠 Sincronização automática com Strava</h3><span class="pill">PREPARADO</span></div>
+ <p class="small">A conexão automática será feita com autorização segura da sua conta Strava. Quando ativada, novas atividades de corrida poderão entrar no seu histórico sem digitação manual.</p>
+ <div class="notice">A conexão ainda precisa de credenciais de desenvolvedor e um servidor seguro com URL de retorno OAuth. Não informe sua senha do Strava neste aplicativo.</div>
+ <div style="margin-top:12px"><label>Estado da integração</label><div id="strava-state" style="font-weight:700;margin:5px 0 12px">Aguardando configuração técnica</div>
+ <button class="secondary" onclick="alert('Para ativar: criar o app no portal de desenvolvedores Strava, configurar Client ID/Secret no servidor e cadastrar a URL de retorno OAuth. Depois habilitamos o botão Conectar.')">Ver etapas de ativação</button></div>
+ </div>
+<footer>TAF PRO • Seus registros ficam salvos neste aparelho/navegador.</footer>
+</main>
+<nav class="tabs">
+ <button class="active" data-tab="home" onclick="tab('home',this)"><b>⌂</b>Início</button>
+ <button data-tab="training" onclick="tab('training',this)"><b>▤</b>Treinos</button>
+ <button data-tab="progress" onclick="tab('progress',this)"><b>◴</b>Progresso</button>
+ <button data-tab="tools" onclick="tab('tools',this)"><b>◷</b>Ferramentas</button>
+</nav>
+<script>
+const plans=[
+["Adaptação","2 corridas leves (20–30 min); 2 sessões de força técnica; 1 sessão leve de shuttle e coordenação."],
+["Base aeróbica","Corrida leve 30 min; intervalos curtos controlados; barra e abdominal submáximos; mobilidade."],
+["Base + técnica","Corrida contínua 30–35 min; tiros moderados; prática de viradas do shuttle; técnica de corda."],
+["Desenvolvimento","Intervalos de 400 m; corrida leve; força de puxada; abdominal em blocos; shuttle técnico."],
+["Força e velocidade","Tiros de 100–200 m; corrida leve; séries de barra sem falha; abdominal cronometrado."],
+["Resistência específica","Blocos em ritmo de Cooper; shuttle em séries curtas; corda com descanso amplo."],
+["Progressão","Corrida contínua 35–40 min; intervalos; mini-simulado de barra e abdominal; técnica de shuttle."],
+["Ritmo de prova","Intervalos em ritmo-alvo; shuttle cronometrado; corda e força; recuperação planejada."],
+["Primeiro simulado parcial","Simular barra, abdominal, shuttle e corda em dias separados; registrar resultados e técnica."],
+["Consolidação","Cooper controlado; tiros curtos; força com volume reduzido; corrigir o ponto mais fraco."],
+["Simulados","Realizar simulado completo em condições seguras; evitar repetir testes máximos em dias consecutivos."],
+["Polimento","Reduzir volume, manter estímulos leves e velocidade; priorizar sono, hidratação e recuperação."]
+];
+let selectedWeek=1, logs=JSON.parse(localStorage.getItem('tafLogs')||'[]'), p=JSON.parse(localStorage.getItem('tafProgress')||'{"bar":5,"cooper":2400,"abs":30,"shuttle":"","rope":""}');
+function tab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='progress')renderProgress();if(id==='training')renderHistory();}
+function renderWeeks(){let w=document.getElementById('weeks');w.innerHTML='';plans.forEach((x,i)=>{let b=document.createElement('button');b.className='secondary'+(selectedWeek===i+1?' selected':'');b.textContent='S'+(i+1);b.onclick=()=>{selectedWeek=i+1;renderWeeks()};w.append(b)});let x=plans[selectedWeek-1];document.getElementById('weekdetail').innerHTML=`<span class="pill">SEMANA ${selectedWeek}</span><h3 style="margin-top:10px">${x[0]}</h3><p>${x[1]}</p><p class="small">Exemplo de distribuição: seg força; ter corrida; qua recuperação/mobilidade; qui velocidade ou shuttle; sex força; sáb corrida leve ou técnica; dom descanso.</p>`;}
+function saveWorkout(){let k=document.getElementById('kind').value,r=document.getElementById('result').value,d=document.getElementById('duration').value,n=document.getElementById('notes').value;if(!r&&!d){alert('Informe um resultado ou tempo.');return}logs.unshift({date:new Date().toLocaleDateString('pt-BR'),kind:k,result:r,duration:d,notes:n});localStorage.setItem('tafLogs',JSON.stringify(logs));document.getElementById('result').value='';document.getElementById('duration').value='';document.getElementById('notes').value='';renderHistory();alert('Treino salvo!')}
+
+function haversine(lat1,lon1,lat2,lon2){
+ const R=6371000,rad=x=>x*Math.PI/180;
+ const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function importActivityFile(){
+ const input=document.getElementById('activityFile'),msg=document.getElementById('importMessage'),file=input.files[0];
+ if(!file){msg.textContent='Escolha um arquivo GPX ou TCX primeiro.';return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const xml=new DOMParser().parseFromString(reader.result,'application/xml');
+   if(xml.querySelector('parsererror'))throw new Error('Arquivo inválido.');
+   let distance=0,start=null,end=null;
+   const points=[...xml.getElementsByTagNameNS('*','trkpt')];
+   if(points.length>1){
+    for(let i=1;i<points.length;i++){
+     const a=points[i-1],b=points[i],lat1=+a.getAttribute('lat'),lon1=+a.getAttribute('lon'),lat2=+b.getAttribute('lat'),lon2=+b.getAttribute('lon');
+     if([lat1,lon1,lat2,lon2].every(Number.isFinite))distance+=haversine(lat1,lon1,lat2,lon2);
+    }
+   }
+   const distNodes=[...xml.getElementsByTagNameNS('*','DistanceMeters')].map(n=>+n.textContent).filter(Number.isFinite);
+   if(distNodes.length)distance=Math.max(distance,Math.max(...distNodes));
+   const times=[...xml.getElementsByTagNameNS('*','time'),...xml.getElementsByTagNameNS('*','Time')].map(n=>Date.parse(n.textContent)).filter(Number.isFinite).sort((a,b)=>a-b);
+   if(times.length){start=times[0];end=times[times.length-1]}
+   if(!(distance>0))throw new Error('Não encontrei distância no arquivo.');
+   const duration=end&&start?(end-start)/60000:null;
+   logs.unshift({date:new Date(start||Date.now()).toLocaleDateString('pt-BR'),kind:'Corrida importada',result:Math.round(distance)+' m',duration:duration?duration.toFixed(1)+' min':'',notes:'Importada de '+file.name});
+   localStorage.setItem('tafLogs',JSON.stringify(logs));renderHistory();
+   msg.textContent='Importação concluída: '+(distance/1000).toFixed(2)+' km'+(duration?' • '+duration.toFixed(1)+' min':'')+'.';
+   input.value='';
+  }catch(e){msg.textContent='Não foi possível importar: '+e.message}
+ };
+ reader.readAsText(file);
+}
+
+function renderHistory(){let el=document.getElementById('history');el.innerHTML=logs.length?logs.slice(0,12).map(x=>`<div class="exercise"><div class="row"><b>${x.kind}</b><span class="small">${x.date}</span></div><div>${x.result||'—'} ${x.duration?' • '+x.duration+' min/s':''}</div><div class="small">${x.notes||''}</div></div>`).join(''):'<p class="muted">Nenhum treino registrado ainda.</p>'}
+function saveProgress(){p={bar:+pbar.value||0,cooper:+pcooper.value||0,abs:+pabs.value||0,shuttle:pshuttle.value,rope:prope.value};localStorage.setItem('tafProgress',JSON.stringify(p));renderProgress();alert('Resultados atualizados!')}
+function renderProgress(){pbar.value=p.bar;pcooper.value=p.cooper;pabs.value=p.abs;pshuttle.value=p.shuttle;prope.value=p.rope;document.getElementById('home-bar').textContent=p.bar;document.getElementById('home-cooper').textContent=p.cooper.toLocaleString('pt-BR')+' m';document.getElementById('home-abs').textContent=p.abs;document.getElementById('home-shuttle').textContent=p.shuttle?p.shuttle+' s':'—';
+let vals=[['Barra fixa',p.bar>=4,p.bar+' / 4 reps'],['Abdominal remador',p.abs>=30,p.abs+' / 30'],['Shuttle Run',p.shuttle!==''&&+p.shuttle<=12,p.shuttle?p.shuttle+' / 12 s':'Não registrado'],['Corda',p.rope!==''&&+p.rope>=3.8,p.rope?p.rope+' / 3,80 m':'Não registrado'],['Cooper',p.cooper>=2300,p.cooper+' / 2.300 m']];
+status.innerHTML=vals.map(v=>`<div class="exercise row"><span>${v[0]}</span><span class="${v[1]?'green':'muted'}">${v[2]} ${v[1]?'✓':''}</span></div>`).join('')+'<p><b>'+ (vals.every(v=>v[1])?'Todos os índices registrados atingidos':'Ainda há índices a desenvolver ou registrar')+'</b></p>'}
+let interval=null,remain=720;function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function paint(){timer.textContent=fmt(remain)}
+function startTimer(){if(interval)return;interval=setInterval(()=>{remain--;paint();if(remain===120||remain===0){try{navigator.vibrate?.([250,100,250])}catch(e){};alert(remain===120?'Faltam 2 minutos!':'12 minutos concluídos!');}if(remain<=0)pauseTimer()},1000)}
+function pauseTimer(){clearInterval(interval);interval=null}function resetTimer(){pauseTimer();remain=720;paint()}
+function calcPace(){let d=+target.value||2300,sec=720/(d/1000);pace.textContent=fmt(Math.round(sec));speed.textContent=(d/120).toFixed(1).replace('.',',')}
+const checkItems=['Aquecimento progressivo concluído','Local e superfície seguros','Água e descanso adequados','Cronômetro e distância conferidos','Sem dor ou sintomas incomuns'];checks.innerHTML=checkItems.map((x,i)=>`<label style="display:block;margin:10px 0;color:var(--text)"><input type="checkbox" style="width:auto;margin:0 8px 0 0">${x}</label>`).join('');
+renderWeeks();renderHistory();renderProgress();calcPace();document.getElementById('nextworkout').innerHTML='<b>Treino de adaptação</b><p class="small">Comece com esforço confortável. Alterne corrida leve, técnica de movimentos e força sem chegar à falha. Registre seus resultados na aba Treinos.</p><button onclick="tab(\'training\',document.querySelectorAll(\'.tabs button\')[1])">Abrir treinos</button>';
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
